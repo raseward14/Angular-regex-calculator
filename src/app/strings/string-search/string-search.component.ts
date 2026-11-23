@@ -28,6 +28,11 @@ export class StringSearchComponent {
       description:
         'searches a string for a string (or a regular expression) and returns the position of the match.',
     },
+    {
+      search: 'match(string)',
+      description:
+        'returns an array containing the result of matching a string against a string (or a regular expression).',
+    },
   ];
 
   onMethodChange(search: StringSearch) {
