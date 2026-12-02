@@ -46,6 +46,7 @@ export class StringsComponent {
       }
     }
 
+    console.log('input is not a regex literal, treating as plain string:', input);
     // Not formatted like a regex literal, return as a standard string
     return input;
   }
@@ -243,6 +244,18 @@ export class StringsComponent {
       case 'match(string)':
         const parsedInputMatch = this.parseInput(stringValue);
         return this.userInput().match(parsedInputMatch);
+      case 'matchAll(string)':
+        const parsedInputMatchAll = this.parseInput(stringValue);
+        console.log('parsed input for matchAll: ', parsedInputMatchAll);
+        if (parsedInputMatchAll instanceof RegExp && !parsedInputMatchAll.global) {
+          throw new TypeError(
+            'The global flag (g) must be set for matchAll with a regular expression.',
+          );
+        } else if (parsedInputMatchAll instanceof RegExp && parsedInputMatchAll.global) {
+          return this.userInput().matchAll(parsedInputMatchAll as RegExp);
+        } else {
+          return this.userInput().matchAll(parsedInputMatchAll as any);
+        }
       default:
         return '';
     }

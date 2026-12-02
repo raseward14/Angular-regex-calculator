@@ -33,6 +33,11 @@ export class StringSearchComponent {
       description:
         'returns an array containing the result of matching a string against a string (or a regular expression).',
     },
+    {
+      search: 'matchAll(string)',
+      description:
+        'returns an array of all results of matching a string against a string (or a regular expression). If the parameter is a regular expression, the global flag (g) must be set, otherwise a TypeError is thrown.',
+    },
   ];
 
   onMethodChange(search: StringSearch) {
