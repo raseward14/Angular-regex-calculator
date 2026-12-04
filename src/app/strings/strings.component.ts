@@ -178,83 +178,76 @@ export class StringsComponent {
     const endNum = Number(this.endPosition());
     const countNum = Number(this.count());
     const newStringValue = String(this.newString());
+    const userInput = String(this.userInput());
     switch (this.calculatedOperation()) {
       case 'length':
-        return this.userInput().length;
+        return userInput.length;
       case 'at(position)':
-        return this.userInput().at(posNum);
+        return userInput.at(posNum);
       case 'charAt(position)':
-        return this.userInput().charAt(posNum);
+        return userInput.charAt(posNum);
       case 'charCodeAt(position)':
-        return this.userInput().charCodeAt(posNum);
+        return userInput.charCodeAt(posNum);
       case 'codePointAt(position)':
-        return this.userInput().codePointAt(posNum);
+        return userInput.codePointAt(posNum);
       case '[position]':
-        return this.userInput()[posNum];
+        return userInput[posNum];
       case 'concat(string)':
-        return this.userInput().concat(stringValue);
+        return userInput.concat(stringValue);
       case 'slice(start, end)':
-        return this.userInput().slice(startNum, endNum);
+        return userInput.slice(startNum, endNum);
       case 'substring(start, end)':
-        return this.userInput().substring(startNum, endNum);
+        return userInput.substring(startNum, endNum);
       case 'substr(start, length)':
-        return this.userInput().substr(startNum, endNum);
+        return userInput.substr(startNum, endNum);
       case 'toUpperCase()':
-        return this.userInput().toUpperCase();
+        return userInput.toUpperCase();
       case 'toLowerCase()':
-        return this.userInput().toLowerCase();
+        return userInput.toLowerCase();
       case 'isWellFormed()':
-        return this.userInput().isWellFormed();
+        return userInput.isWellFormed();
       case 'toWellFormed()':
-        return this.userInput().toWellFormed();
+        return userInput.toWellFormed();
       case 'trim()':
-        return this.userInput().trim();
+        return userInput.trim();
       case 'trimStart()':
-        return this.userInput().trimStart();
+        return userInput.trimStart();
       case 'trimEnd()':
-        return this.userInput().trimEnd();
+        return userInput.trimEnd();
       case 'padStart(length, "string")':
-        console.log('user input unpadded: ', this.userInput());
-        console.log('user input padded: ', this.userInput().padStart(endNum, stringValue));
-        return this.userInput().padStart(endNum, stringValue);
+        return userInput.padStart(endNum, stringValue);
       case 'padEnd(length, "string")':
-        console.log('user input unpadded: ', this.userInput());
-        console.log('user input padded: ', this.userInput().padEnd(endNum, stringValue));
-        return this.userInput().padEnd(endNum, stringValue);
+        return userInput.padEnd(endNum, stringValue);
       case 'repeat(count)':
-        return this.userInput().repeat(countNum);
+        return userInput.repeat(countNum);
       case 'replace("old string", "new string")':
-        return this.userInput().replace(stringValue, newStringValue);
+        return userInput.replace(stringValue, newStringValue);
       case 'replaceAll("old string", "new string")':
-        return this.userInput().replaceAll(stringValue, newStringValue);
+        return userInput.replaceAll(stringValue, newStringValue);
       case 'split(string)':
-        console.log(stringValue);
-        console.log(this.userInput().split(stringValue));
-        let splitResult = JSON.stringify(this.userInput().split(stringValue));
-        console.log('split result: ', splitResult);
+        let splitResult = JSON.stringify(userInput.split(stringValue));
         return splitResult;
       case 'indexOf(string)':
-        return this.userInput().indexOf(stringValue);
+        return userInput.indexOf(stringValue);
       case 'lastIndexOf(string)':
-        return this.userInput().lastIndexOf(stringValue);
+        return userInput.lastIndexOf(stringValue);
       case 'search(string)':
         // call helper method to see if the string matches /pattern/flags
         const parsedInput = this.parseInput(stringValue);
-        return this.userInput().search(parsedInput);
+        return userInput.search(parsedInput);
       case 'match(string)':
         const parsedInputMatch = this.parseInput(stringValue);
-        return this.userInput().match(parsedInputMatch);
+        return userInput.match(parsedInputMatch);
       case 'matchAll(string)':
         const parsedInputMatchAll = this.parseInput(stringValue);
-        console.log('parsed input for matchAll: ', parsedInputMatchAll);
         if (parsedInputMatchAll instanceof RegExp && !parsedInputMatchAll.global) {
-          throw new TypeError(
-            'The global flag (g) must be set for matchAll with a regular expression.',
-          );
+          return 'ERROR TypeError: The global flag (g) must be set for matchAll with a regular expression.';
         } else if (parsedInputMatchAll instanceof RegExp && parsedInputMatchAll.global) {
-          return this.userInput().matchAll(parsedInputMatchAll as RegExp);
+          return [...userInput.matchAll(parsedInputMatchAll as RegExp)];
+        } else if (typeof parsedInputMatchAll === 'string' && parsedInputMatchAll.length > 0) {
+          return [...userInput.matchAll(parsedInputMatchAll as any)];
         } else {
-          return this.userInput().matchAll(parsedInputMatchAll as any);
+          return '';
         }
       default:
         return '';
